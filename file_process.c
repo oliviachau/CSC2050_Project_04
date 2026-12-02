@@ -38,22 +38,31 @@ int main(int argc, char *argv[]){
 		if(newline != NULL){
 			*newline = '\0';
 		}
-
+		
+		//check that there is at least one space in the line
 		char *space1 = strchr(line, ' ');
 		if(space1 == NULL){
 			printf("File not formatted correctly\n");
+			continue;
 		}
+		//replace first space with \0
 		*space1 = '\0';
-
+		
+		//filename = line because first space was replaced with \0
 		char *filename = line;
+		//initialize url pointer after the first space
 		char *url = space1 + 1;
+		//initialize seconds pointer to NULL (seconds is optional)
 		char *seconds = NULL;
 		int has_seconds = 0;
 		
+		//check if there is a second space in the line
 		char *space2 = strchr(url, ' ');
                 if(space2 != NULL){
                         *space2 = '\0';
+			//if there is a space, initialize seconds pointer after the space
                         seconds = space2 + 1;
+			//there is a seconds arg, so set has_seconds to 1
                         has_seconds = 1;
                 }
 		
@@ -81,7 +90,8 @@ int main(int argc, char *argv[]){
 			active_processes++;
 		}
 	}
-
+	
+	//wait for all processes to finish
 	while(active_processes > 0){
 		wait(NULL);
 		active_processes--;
